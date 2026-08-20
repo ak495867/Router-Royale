@@ -65,9 +65,9 @@ For each token representation, the router produces one logit per expert. A softm
 
 Routing can become unbalanced: one expert can become popular while the others stand around collecting dust. The notebook computes the fraction of tokens sent to every expert and the average router probability assigned to every expert. Their interaction forms an auxiliary load-balancing loss. The total objective is:
 
-\[
+$$
 \mathcal{L}_{total} = \mathcal{L}_{next-token} + \lambda \mathcal{L}_{balance}
-\]
+$$
 
 Switch Transformers use simplified top-1 routing and a balancing objective for similar reasons: routing fewer experts reduces computation and communication, while the auxiliary term encourages more uniform expert usage.[1]
 
